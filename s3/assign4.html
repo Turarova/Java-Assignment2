@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Accessible Accordion</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="s3.css" rel="stylesheet" />
+</head>
+<body>
+  <main class="container">
+    <h1>FAQ</h1>
+
+    <div class="accordion">
+      <h2>
+        <button class="accordion-btn" aria-expanded="false" aria-controls="p1" id="h1">What is this?</button>
+      </h2>
+      <div id="p1" role="region" aria-labelledby="h1" hidden>
+        <p>A minimal, accessible accordion.</p>
+      </div>
+
+      <h2>
+        <button class="accordion-btn" aria-expanded="false" aria-controls="p2" id="h2">How does it work?</button>
+      </h2>
+      <div id="p2" role="region" aria-labelledby="h2" hidden>
+        <p>Buttons toggle associated panels via <code>aria-controls</code>.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.querySelectorAll('.accordion-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        const panel = document.getElementById(btn.getAttribute('aria-controls'));
+        panel.hidden = expanded;
+      });
+      btn.addEventListener('keydown', (e)=>{
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          const buttons = Array.from(document.querySelectorAll('.accordion-btn'));
+          const i = buttons.indexOf(btn);
+          const next = e.key === 'ArrowDown' ? (i+1) % buttons.length : (i-1+buttons.length) % buttons.length;
+          buttons[next].focus();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

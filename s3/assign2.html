@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Responsive Navbar • Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="s3.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="../index.html">Brand</a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
+      <span class="nav-toggle-box" aria-hidden="true"></span> Menu
+    </button>
+
+    <ul id="navMenu" class="nav-menu" role="menubar">
+      <li role="none"><a role="menuitem" href="home.html">Home</a></li>
+      <li role="none"><a role="menuitem" href="shop.html">Shop</a></li>
+      <li role="none"><a role="menuitem" href="blog.html">Blog</a></li>
+      <li role="none"><a role="menuitem" href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <h1>Resize the window</h1>
+    <p>The navbar collapses into a hamburger on small screens. Try clicking links — they load real pages.</p>
+  </main>
+
+  <script>
+    (function(){
+      const btn = document.querySelector('.nav-toggle');
+      const menu = document.getElementById('navMenu');
+
+      function setOpen(open){
+        btn.setAttribute('aria-expanded', String(open));
+        menu.classList.toggle('open', open);
+      }
+
+
+      btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+
+    
+      menu.addEventListener('click', (e)=>{
+        if (e.target.closest('a')) setOpen(false);
+      });
+
+ 
+      document.addEventListener('keydown', (e)=>{
+        if (e.key === 'Escape') setOpen(false);
+      });
+
+  
+      document.addEventListener('click', (e)=>{
+        if (!menu.classList.contains('open')) return;
+        const within = e.target.closest('.nav');
+        if (!within) setOpen(false);
+      });
+
+
+      let lastW = window.innerWidth;
+      window.addEventListener('resize', ()=>{
+        const w = window.innerWidth;
+        if ((lastW > 700 && w <= 700) || (lastW <= 700 && w > 700)){
+          setOpen(false);
+        }
+        lastW = w;
+      });
+    })();
+  </script>
+</body>
+</html>

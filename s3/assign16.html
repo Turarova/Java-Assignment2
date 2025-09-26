@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dashboard Charts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="s3.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Mini Dashboard</h1>
+    <canvas id="lineChart" width="600" height="300" aria-label="Line Chart" role="img"></canvas>
+  </main>
+  <script>
+    const ctx = document.getElementById('lineChart').getContext('2d');
+    const data = {labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+      datasets:[{label:'Visitors', data:[12,19,7,11,14,9,17]}]};
+    new Chart(ctx,{type:'line', data});
+  </script>
+</body>
+</html>

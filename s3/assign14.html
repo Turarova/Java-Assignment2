@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dark Mode Toggle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="s3.css" rel="stylesheet" />
+  <script>
+   
+    (function(){
+      const saved = localStorage.getItem('theme');               
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const shouldDark = saved ? saved === 'dark' : prefersDark;
+      document.documentElement.classList.toggle('dark', shouldDark);
+      document.documentElement.setAttribute('data-theme', shouldDark ? 'dark' : 'light');
+    })();
+  </script>
+</head>
+<body>
+  <main class="container">
+    <button id="themeBtn" class="btn" aria-pressed="false">Enable Dark Mode</button>
+    <h1>Theme Demo</h1>
+    <p>This page toggles light/dark via CSS variables stored on <code>:root</code>.</p>
+  </main>
+
+  <script>
+    const btn = document.getElementById('themeBtn');
+
+    function syncButton(){
+      const on = document.documentElement.classList.contains('dark');
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = on ? 'Disable Dark Mode' : 'Enable Dark Mode';
+    }
+
+    btn.addEventListener('click', ()=>{
+      const nowOn = !document.documentElement.classList.contains('dark');
+      document.documentElement.classList.toggle('dark', nowOn);
+      document.documentElement.setAttribute('data-theme', nowOn ? 'dark' : 'light');
+      localStorage.setItem('theme', nowOn ? 'dark' : 'light');
+      syncButton();
+    });
+
+    syncButton();
+  </script>
+</body>
+</html>

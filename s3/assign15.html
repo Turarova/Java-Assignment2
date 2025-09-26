@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Simple PWA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <link href="s3.css" rel="stylesheet" />
+</head>
+<body>
+  <main class="container">
+    <h1>PWA Demo</h1>
+    <p>Installable and works offline (basic cache).</p>
+    <button id="installBtn" class="btn" hidden>Install App</button>
+  </main>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+    let deferredPrompt;
+    const ib = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', (e)=>{
+      e.preventDefault(); deferredPrompt = e; ib.hidden = false;
+    });
+    ib.addEventListener('click', async ()=>{
+      ib.hidden = true;
+      if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
+    });
+  </script>
+</body>
+</html>

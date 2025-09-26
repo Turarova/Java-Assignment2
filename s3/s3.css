@@ -1,0 +1,191 @@
+:root{
+  --bg:#ffffff;
+  --fg:#111111;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --surface:#ffffff;
+  --button-bg:#f8f9fa;
+  --link:#1f6feb;
+  --accent:#0059ff;
+}
+:root.dark{
+  --bg:#111213;
+  --fg:#e7e9ea;
+  --muted:#9aa0a6;
+  --border:#2a2f36;
+  --surface:#16181a;
+  --button-bg:#1f2328;
+  --link:#8ab4f8;
+  --accent:#8ab4f8;
+}
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);
+  font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{transition:background-color .2s ease, color .2s ease}
+a{color:var(--link)}
+img,video{max-width:100%;height:auto;display:block}
+h1,h2,h3{margin:.8rem 0 .5rem}
+p{color:var(--muted);margin:.5rem 0}
+.container{max-width:1000px;margin:0 auto;padding:1rem}
+
+/* Фокус видимый для клавиатуры */
+:where(a,button,[role="button"],input,select,textarea):focus{
+  outline:2px solid #9ad; outline-offset:2px;
+}
+
+/* Кнопка и инпуты */
+.btn{
+  border:1px solid var(--border);
+  background:var(--button-bg);
+  color:var(--fg);
+  padding:.5rem .75rem;
+  border-radius:.375rem;
+  cursor:pointer;
+}
+.btn:hover{filter:brightness(0.98)}
+label{display:block;margin:.5rem 0}
+input,select,textarea{
+  width:100%;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--fg);
+  padding:.5rem .6rem;
+  border-radius:.25rem;
+}
+
+/* ===================== 1) Product Page ===================== */
+.product-page{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.product-gallery img{border:1px solid var(--border);background:#fff}
+.thumbs{display:flex;gap:.5rem;margin-top:.5rem;flex-wrap:wrap}
+.thumb{border:1px solid var(--border);padding:0;background:#fff;cursor:pointer}
+.product-info .price{font-size:1.25rem;margin:.25rem 0}
+@media (max-width:800px){ .product-page{grid-template-columns:1fr} }
+
+/* ===================== 2) Responsive Navbar ===================== */
+.nav{
+  display:flex; align-items:center; gap:.75rem;
+  padding:.75rem 1rem; border-bottom:1px solid var(--border);
+  position:relative; background:var(--surface);
+}
+.brand{font-weight:700;text-decoration:none;color:inherit;white-space:nowrap}
+.nav-toggle{
+  margin-left:auto; display:inline-flex; align-items:center; gap:.5rem;
+  padding:.5rem .75rem; background:var(--button-bg);
+  border:1px solid var(--border); cursor:pointer; border-radius:.375rem;
+}
+.nav-toggle:focus{outline:2px solid #9ad; outline-offset:2px}
+.nav-menu{list-style:none; margin:0; padding:0; display:flex; gap:1rem; margin-left:auto}
+.nav-menu a{text-decoration:none; color:inherit; padding:.5rem .25rem; border-radius:.25rem}
+.nav-menu a:hover, .nav-menu a:focus{background:color-mix(in oklab, var(--button-bg) 80%, transparent)}
+@media (max-width:700px){
+  .nav{flex-wrap:wrap}
+  .nav-toggle{order:2}
+  .nav-menu{
+    order:3; width:100%; display:none; flex-direction:column; gap:.25rem;
+    border-top:1px solid var(--border); padding-top:.5rem; margin-left:0;
+    background:var(--surface);
+  }
+  .nav-menu.open{display:flex}
+}
+
+/* ===================== 3) Blog Grid / Flex ===================== */
+.blog-grid{display:grid;grid-template-columns:2fr 1fr;gap:1rem}
+.card{border:1px solid var(--border);padding:1rem;border-radius:.25rem;background:#fff}
+:root.dark .card{background:var(--surface)}
+@media (max-width:900px){ .blog-grid{grid-template-columns:1fr} }
+
+/* ===================== 4) Accordion ===================== */
+.accordion h2{margin:.5rem 0}
+.accordion-btn{width:100%;text-align:left;padding:.5rem;border:1px solid var(--border);background:var(--button-bg);border-radius:.25rem}
+
+/* ===================== 5) Multi-Step Form ===================== */
+.step{border:1px solid var(--border);padding:1rem;border-radius:.25rem;margin-bottom:.75rem}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+
+/* ===================== 6) Video controls ===================== */
+.controls{display:flex;gap:1rem;align-items:center;margin-top:.5rem}
+
+/* ===================== 7) SVG box ===================== */
+.svg-box{width:240px;height:120px;border:1px solid var(--border)}
+
+/* ===================== 8) Validation msg ===================== */
+#valMsg,#cErrors{margin-top:.5rem}
+
+/* ===================== 9) CSS-only Spinner ===================== */
+.center{display:grid;place-items:center;min-height:50vh}
+.spinner{
+  width:40px;height:40px;border:3px solid var(--border);
+  border-top-color:var(--accent);
+  border-radius:50%;animation:spin 1s linear infinite
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===================== 10) Sticky Footer (универсально) ===================== */
+.page{min-height:100dvh;display:flex;flex-direction:column}
+.page > main{flex:1 0 auto}
+.site-footer{
+  margin-top:auto; border-top:1px solid var(--border);
+  padding:1rem; background:var(--surface); text-align:center
+}
+
+/* ===================== 11) Parallax ===================== */
+.parallax{height:50vh;background-attachment:fixed;background-position:center;background-size:cover}
+
+/* ===================== 12) Sticky Sidebar SPA ===================== */
+.has-sticky-sidebar{display:flex}
+.sidebar{position:sticky;top:0;height:100vh;min-width:200px;border-right:1px solid var(--border);padding:1rem;background:var(--surface)}
+.sections{flex:1}
+
+/* ===================== 13) Complex Form ===================== */
+ul{margin:.5rem 0;padding-left:1.25rem}
+
+/* ===================== 14) Dark Mode Toggle ===================== */
+/* уже реализовано выше через :root.dark */
+
+/* ===================== 15) PWA ===================== */
+/* без специфического CSS, наследует общие стили */
+
+/* ===================== 16) Dashboard Charts ===================== */
+canvas{max-width:100%;height:auto}
+
+/* ===================== 17) Custom File Upload ===================== */
+/* используйте .btn для label — дополнительных стилей не нужно */
+
+/* ===================== 18) Infinite Scroll ===================== */
+.sentinel{height:1px}
+
+/* ===================== 19) Localization ===================== */
+/* общие стили достаточны */
+
+/* ===================== 20) Accessible Drag-and-Drop ===================== */
+.dnd-list{display:flex;gap:.5rem;list-style:none;padding:0;margin:0}
+.dnd-list li{border:1px solid var(--border);padding:.5rem 1rem;border-radius:.25rem;background:#fff;cursor:grab}
+:root.dark .dnd-list li{background:var(--surface)}
+.dropzone{min-height:100px;border:2px dashed #bbb;margin-top:1rem;padding:.5rem}
+
+/* Fallback на некоторых старых браузерах */
+.page{ min-height:100vh; }
+
+
+/* === Sticky footer (оба варианта классов) === */
+.page,
+.layout-column{
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+}
+
+.page > main,
+.layout-column > main{
+  flex:1 0 auto;
+}
+
+.site-footer,
+.footer{
+  margin-top:auto;
+  border-top:1px solid var(--border);
+  padding:1rem;
+  background:var(--surface);
+  text-align:center;
+}

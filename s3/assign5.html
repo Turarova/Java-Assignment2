@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Multi-Step Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="s3.css" rel="stylesheet" />
+</head>
+<body>
+  <main class="container">
+    <h1>Checkout</h1>
+    <form id="msf">
+      <fieldset class="step" aria-label="Contact">
+        <legend>Contact</legend>
+        <label>Name <input required></label>
+        <label>Email <input type="email" required></label>
+        <button type="button" class="btn next">Next</button>
+      </fieldset>
+
+      <fieldset class="step" aria-label="Shipping" hidden>
+        <legend>Shipping</legend>
+        <label>Address <input required></label>
+        <label>City <input required></label>
+        <div class="row">
+          <button type="button" class="btn prev">Back</button>
+          <button type="button" class="btn next">Next</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" aria-label="Confirm" hidden>
+        <legend>Confirm</legend>
+        <p>Review your info, then submit.</p>
+        <div class="row">
+          <button type="button" class="btn prev">Back</button>
+          <button class="btn">Submit</button>
+        </div>
+      </fieldset>
+    </form>
+    <div id="msfStatus" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const steps = Array.from(document.querySelectorAll('.step'));
+    let i = 0;
+    const update = ()=> {
+      steps.forEach((s,idx)=> s.hidden = idx !== i);
+      document.getElementById('msfStatus').textContent = `Step ${i+1} of ${steps.length}`;
+    };
+    document.querySelectorAll('.next').forEach(b=>b.addEventListener('click', ()=>{ if(i<steps.length-1) i++; update(); }));
+    document.querySelectorAll('.prev').forEach(b=>b.addEventListener('click', ()=>{ if(i>0) i--; update(); }));
+    document.getElementById('msf').addEventListener('submit', (e)=>{ e.preventDefault(); alert('Submitted!'); });
+    update();
+  </script>
+</body>
+</html>

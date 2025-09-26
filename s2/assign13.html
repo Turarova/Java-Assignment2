@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Accessible Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="tasks.css" />
+</head>
+<body class="task-demo">
+  <main class="container">
+    <h1>Accessible Feedback Form</h1>
+    <form aria-labelledby="formTitle" aria-describedby="formHelp">
+      <p id="formTitle" class="sr-only" aria-hidden="true">Feedback form</p>
+      <p id="formHelp">Fields marked * are required.</p>
+
+      <label for="a-name">Name *</label>
+      <input id="a-name" name="name" type="text" aria-required="true" required />
+
+      <label for="a-email">Email *</label>
+      <input id="a-email" name="email" type="email" aria-required="true" required aria-invalid="false" />
+
+      <label for="a-topic">Topic</label>
+      <select id="a-topic" name="topic" aria-label="Select a topic">
+        <option>General</option>
+        <option>Billing</option>
+        <option>Support</option>
+      </select>
+
+      <label for="a-msg">Message *</label>
+      <textarea id="a-msg" name="message" rows="5" aria-required="true" required></textarea>
+
+      <button class="btn" type="submit" aria-label="Submit feedback">Submit</button>
+    </form>
+  </main>
+</body>
+</html>

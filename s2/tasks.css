@@ -1,0 +1,71 @@
+.task-demo { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; line-height: 1.5; color: #111; background: #fff; margin: 0; }
+.task-demo .container { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+
+
+.task-demo a { color: #0645ad; }
+.task-demo .btn { display: inline-block; padding: .5rem .8rem; border: 1px solid #ccc; background: #fff; border-radius: 6px; text-decoration: none; cursor: pointer; }
+
+
+.task-demo .nav { display: flex; gap: .5rem; padding: .75rem 1rem; border-bottom: 1px solid #eee; }
+.task-demo .nav a { padding: .35rem .6rem; border-radius: 6px; }
+.task-demo .nav a:hover { background: #f5f5f5; }
+
+
+.task-demo form { display: grid; gap: .6rem; }
+.task-demo label { font-weight: 600; }
+.task-demo input, 
+.task-demo select, 
+.task-demo textarea { width: 100%; padding: .5rem .6rem; border: 1px solid #ccc; border-radius: 4px; }
+.task-demo fieldset { padding: .75rem; }
+.task-demo legend { padding: 0 .3rem; }
+
+
+.task-demo table { width: 100%; border-collapse: collapse; }
+.task-demo th, 
+.task-demo td { border: 1px solid #ddd; padding: .5rem; text-align: left; }
+.task-demo caption { caption-side: top; font-weight: 700; padding: .4rem 0; }
+
+
+.task-demo .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .75rem; }
+.task-demo figure { margin: 0; border: 1px solid #eee; border-radius: 4px; overflow: hidden; background: #fff; }
+.task-demo figcaption { padding: .4rem .5rem; font-size: .9rem; color: #555; }
+.task-demo img, 
+.task-demo video, 
+.task-demo canvas, 
+.task-demo audio { max-width: 100%; height: auto; display: block; }
+
+
+.task-demo .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; align-items: center; justify-content: center; }
+.task-demo .modal { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 1rem; width: min(600px, 92vw); }
+.task-demo .modal-header { display: flex; align-items: center; justify-content: space-between; }
+.task-demo .modal-close { border: none; background: transparent; font-size: 1.3rem; cursor: pointer; }
+
+.task-demo canvas { border: 1px solid #eee; border-radius: 4px; }
+
+
+.task-demo .sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+
+@media (max-width: 600px) {
+  .task-demo { background: #4883e8; }
+}
+
+
+.task-demo iframe { width:100%; display:block; border:0; } 
+
+
+.task-demo.theme-light { background: #fff; color: #111; }
+.task-demo.theme-dark { background: #111; color: #f5f5f5; }
+.task-demo.theme-solarized { background: #fdf6e3; color: #073642; }
+
+.task-demo.theme-dark input,
+.task-demo.theme-dark select,
+.task-demo.theme-dark textarea {
+  background: #1a1a1a; color: #f5f5f5; border-color: #666;
+}
+
+.task-demo.theme-dark a { color: #9ec1ff; }
+.task-demo.theme-solarized a { color: #268bd2; }

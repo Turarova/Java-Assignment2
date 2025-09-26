@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Canvas Drawing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="tasks.css" />
+</head>
+<body class="task-demo">
+  <main class="container">
+    <h1>Canvas Demo</h1>
+    <canvas id="c" width="400" height="200" aria-label="Canvas drawing area">Canvas not supported.</canvas>
+  </main>
+  <script>
+    const ctx = document.getElementById('c').getContext('2d');
+    // Rectangle
+    ctx.fillStyle = '#6aa9ff';
+    ctx.fillRect(20, 20, 160, 100);
+    // Circle
+    ctx.beginPath();
+    ctx.arc(280, 70, 50, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffd166';
+    ctx.fill();
+    // Outline
+    ctx.strokeStyle = '#333';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(20, 20, 160, 100);
+  </script>
+</body>
+</html>

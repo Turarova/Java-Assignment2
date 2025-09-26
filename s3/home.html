@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Home • Demo Site</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="s3.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="../index.html">Brand</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
+      <span class="nav-toggle-box" aria-hidden="true"></span> Menu
+    </button>
+    <ul id="navMenu" class="nav-menu" role="menubar">
+      <li role="none"><a role="menuitem" href="home.html" aria-current="page">Home</a></li>
+      <li role="none"><a role="menuitem" href="shop.html">Shop</a></li>
+      <li role="none"><a role="menuitem" href="blog.html">Blog</a></li>
+      <li role="none"><a role="menuitem" href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <h1>Home</h1>
+    <p>Welcome to the demo Home page.</p>
+  </main>
+
+  <script>
+
+    (function(){
+      const btn = document.querySelector('.nav-toggle');
+      const menu = document.getElementById('navMenu');
+      const setOpen = (o)=>{ btn.setAttribute('aria-expanded', String(o)); menu.classList.toggle('open', o); };
+      btn.addEventListener('click', ()=> setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e=>{ if(e.target.closest('a')) setOpen(false); });
+      document.addEventListener('keydown', e=>{ if(e.key==='Escape') setOpen(false); });
+      document.addEventListener('click', e=>{ if(menu.classList.contains('open') && !e.target.closest('.nav')) setOpen(false); });
+      window.addEventListener('resize', ()=> setOpen(false));
+    })();
+  </script>
+</body>
+</html>

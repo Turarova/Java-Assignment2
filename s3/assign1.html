@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Minimal Shop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="s3.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="container">
+    <h1>Minimal Shop</h1>
+  </header>
+
+  <main class="container product-page">
+    <div class="product-gallery">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPgUgimfTMsWfIyHkyrtH9bfvxdcdykvADaQ&s" alt="Product main image" id="mainImg" />
+      <div class="thumbs" role="list">
+        <button class="thumb" aria-label="Alternate image 1">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7xaE6_NcwDs3cYjD6uqh4vB917YLLQ6kH8oD32YSU-y3iZUoKdlQHDNfgGJsmZMmhsww&usqp=CAU" alt="">
+            <p>tasty breakfast</p>
+        </button>
+        <button class="thumb" aria-label="Alternate image 2">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYLCovZLHSnaX_MapAxw_8g3jeGeRU3S6kCg&s" alt="">
+          <p>tasty breakfast</p>
+        </button>
+        <button class="thumb" aria-label="Alternate image 3">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQvUJ1xR5M5eBg9tfKn0oSqU0lBVoLMChQagea0hECB3hrHtb12ZLTWEuEycmpjk4y9-I&usqp=CAU" alt="">
+          <p>tasty breakfast</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="product-info">
+      <h2>Shop</h2>
+      <p class="price" aria-live="polite">$24.00</p>
+      <p>A tasty breakfasts.</p>
+      <form id="cartForm">
+        <label>
+          Menu:
+          <select name="size" required>
+            <option value="">Choose…</option>
+            <option>first</option><option>second</option><option>third</option><option>forth</option>
+          </select>
+        </label>
+        <label>
+          Qty:
+          <input type="number" name="qty" value="1" min="1" required />
+        </label>
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+      <div id="cartMsg" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script>
+    document.querySelectorAll('.thumb img').forEach(img=>{
+      img.closest('button').addEventListener('click', ()=>{
+        document.getElementById('mainImg').src = img.src.replace('120x80','600x400').replace('Img','Main');
+      });
+    });
+    document.getElementById('cartForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const size = fd.get('size'); const qty = fd.get('qty');
+      document.getElementById('cartMsg').textContent = `Added ${qty} × Ultra-Soft Tee (${size}) to cart.`;
+    });
+  </script>
+</body>
+</html>

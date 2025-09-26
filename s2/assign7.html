@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Fieldset & Legend</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="tasks.css" />
+</head>
+<body class="task-demo">
+  <main class="container">
+    <h1>Account Setup</h1>
+    <form>
+      <fieldset>
+        <legend>Personal Info</legend>
+        <label for="fname">First Name</label>
+        <input id="fname" name="fname" type="text" />
+        <label for="lname">Last Name</label>
+        <input id="lname" name="lname" type="text" />
+      </fieldset>
+      <fieldset>
+        <legend>Security</legend>
+        <label for="pwd">Password</label>
+        <input id="pwd" name="pwd" type="password" />
+      </fieldset>
+      <button class="btn" type="submit">Create Account</button>
+    </form>
+  </main>
+</body>
+</html>

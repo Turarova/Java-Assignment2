@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dropdown Menu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="tasks.css" />
+</head>
+<body class="task-demo theme-light">
+  <main class="container">
+    <h1>Choose a Theme</h1>
+
+    <label for="theme">Theme</label>
+    <select id="theme" name="theme">
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+      <option value="solarized">Solarized</option>
+    </select>
+
+    <p style="margin:.75rem 0 0;">
+      <button class="btn" id="applyTheme">Apply Theme</button>
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const select = document.getElementById('theme');
+      const btn = document.getElementById('applyTheme');
+
+      btn.addEventListener('click', () => {
+        const val = select.value; 
+        body.classList.remove('theme-light','theme-dark','theme-solarized');
+        body.classList.add('theme-' + val);
+        localStorage.setItem('demoTheme', val);
+      });
+    })();
+  </script>
+</body>
+</html>

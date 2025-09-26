@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Interactive SVG</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="s3.css" rel="stylesheet" />
+</head>
+<body>
+  <main class="container">
+    <h1>SVG Map (Tiny)</h1>
+    <svg id="tinyMap" viewBox="0 0 120 60" class="svg-box" role="img" aria-label="Two regions">
+      <rect id="left" x="0" y="0" width="60" height="60" fill="#ddd"></rect>
+      <rect id="right" x="60" y="0" width="60" height="60" fill="#eee"></rect>
+    </svg>
+    <p id="svgStatus" role="status" aria-live="polite">Hover or click regions.</p>
+  </main>
+  <script>
+    ['left','right'].forEach(id=>{
+      const el = document.getElementById(id);
+      el.addEventListener('mouseenter', ()=> el.dataset.oldFill = el.getAttribute('fill'), {passive:true});
+      el.addEventListener('mouseenter', ()=> el.setAttribute('fill','#ccc'), {passive:true});
+      el.addEventListener('mouseleave', ()=> el.setAttribute('fill', el.dataset.oldFill || '#ddd'), {passive:true});
+      el.addEventListener('click', ()=>{
+        document.getElementById('svgStatus').textContent = `You clicked ${id} region.`;
+      });
+    });
+  </script>
+</body>
+</html>

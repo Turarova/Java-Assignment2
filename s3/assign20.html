@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Accessible Drag & Drop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="s3.css" rel="stylesheet" />
+</head>
+<body>
+  <main class="container">
+    <h1>Drag Items into the Dropzone</h1>
+    <ul id="source" class="dnd-list" role="listbox" aria-label="Draggable items">
+      <li tabindex="0" draggable="true" role="option" aria-grabbed="false">Item A</li>
+      <li tabindex="0" draggable="true" role="option" aria-grabbed="false">Item B</li>
+      <li tabindex="0" draggable="true" role="option" aria-grabbed="false">Item C</li>
+    </ul>
+
+    <div id="drop" class="dropzone" role="list" aria-label="Dropzone" aria-dropeffect="move"></div>
+    <div id="dndStatus" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const status = document.getElementById('dndStatus');
+    function announce(t){ status.textContent = t; }
+    document.querySelectorAll('[draggable="true"]').forEach(el=>{
+      el.addEventListener('dragstart', e=>{
+        e.dataTransfer.setData('text/plain', el.textContent);
+        el.setAttribute('aria-grabbed','true');
+        announce(`Picked up ${el.textContent}.`);
+      });
+      el.addEventListener('dragend', ()=> el.setAttribute('aria-grabbed','false'));
+      el.addEventListener('keydown', e=>{
+        if (e.key === 'Enter' || e.key === ' ') {
+          document.getElementById('drop').appendChild(el);
+          announce(`${el.textContent} moved to dropzone.`);
+        }
+      });
+    });
+    const drop = document.getElementById('drop');
+    drop.addEventListener('dragover', e=> e.preventDefault());
+    drop.addEventListener('drop', e=>{
+      e.preventDefault();
+      const txt = e.dataTransfer.getData('text/plain');
+      const el = Array.from(document.querySelectorAll('[draggable="true"]')).find(x=>x.textContent===txt);
+      if (el) { drop.appendChild(el); announce(`${txt} dropped.`); }
+    });
+  </script>
+</body>
+</html>

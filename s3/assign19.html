@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Localization Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="s3.css" rel="stylesheet" />
+</head>
+<body>
+  <main class="container">
+    <div class="row">
+      <label for="lang">Language:</label>
+      <select id="lang" aria-label="Select language">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select>
+    </div>
+    <h1 data-i18n="title">Hello</h1>
+    <p data-i18n="desc">This is a simple localized page.</p>
+  </main>
+  <script>
+    const dict = {
+      en: {title:'Hello', desc:'This is a simple localized page.'},
+      es: {title:'Hola', desc:'Esta es una página simple localizada.'}
+    };
+    const els = document.querySelectorAll('[data-i18n]');
+    function apply(lang){
+      document.documentElement.lang = lang;
+      els.forEach(el=>{
+        const key = el.getAttribute('data-i18n');
+        el.textContent = dict[lang][key];
+      });
+      localStorage.lang = lang;
+    }
+    const sel = document.getElementById('lang');
+    sel.addEventListener('change', ()=> apply(sel.value));
+    apply(localStorage.lang || 'en'); sel.value = document.documentElement.lang;
+  </script>
+</body>
+</html>
